@@ -1,0 +1,306 @@
+/* style.css */
+
+/* --- Define brand colors for easy reference --- */
+:root {
+    --brand-blue: #0b316a; /* Deep Blue from logo background */
+    --brand-white: #ffffff;
+    --accent-light-blue: #1952a8; /* Slightly lighter for hover/accents */
+    --text-dark: #2c3e50;
+    --background-light: #f4f6f9; /* Soft background */
+}
+
+/* --- General Body & Container Styling --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--brand-blue); /* Deep Blue Header */
+    color: var(--brand-white);
+    padding: 15px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Logo and Title Styling */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo {
+    height: 40px; /* Logo size */
+    width: auto;
+    /* Inverts the logo color from dark/blue to white if needed, ensuring high visibility */
+    filter: brightness(0) invert(1); 
+}
+
+header h1.site-title {
+    margin: 0;
+    font-size: 2.2em;
+    color: var(--brand-white);
+}
+
+nav {
+    text-align: center;
+    width: 100%;
+}
+
+nav a {
+    color: var(--brand-white);
+    text-decoration: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: var(--accent-light-blue); /* Lighter blue on hover/active */
+}
+
+/* --- Main Content Area --- */
+main {
+    background-color: var(--brand-white);
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+main h2 {
+    color: var(--brand-blue); 
+    font-size: 2em;
+    border-bottom: 2px solid var(--background-light);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+main h3 {
+    color: var(--text-dark);
+    font-size: 1.6em;
+    margin-top: 30px;
+}
+
+.note-important {
+    font-weight: bold;
+    color: var(--brand-blue);
+    padding: 10px;
+    border: 1px solid var(--accent-light-blue);
+    background-color: #f0f4ff; /* Very light blue background */
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+/* --- Quick Links Grid for Home Page --- */
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.quick-link-card {
+    display: block;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-top: 5px solid var(--brand-blue); /* Strong brand highlight */
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.quick-link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent-light-blue);
+}
+
+.quick-link-card h4 {
+    color: var(--brand-blue);
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+.quick-link-card p {
+    font-size: 0.9em;
+    margin: 0;
+}
+
+/* --- Table Styling (for Self Pay Prices, etc.) --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+table thead tr {
+    background-color: var(--background-light); 
+    border-bottom: 2px solid var(--accent-light-blue);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+table th {
+    font-weight: bold;
+    color: var(--brand-blue);
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+table tbody tr:hover {
+    background-color: #eef1f6;
+}
+
+.price-column {
+    font-weight: bold;
+    color: var(--brand-blue);
+    text-align: right !important;
+}
+
+.price-note {
+    font-style: italic;
+    font-size: 0.9em;
+    color: #6c757d;
+    display: block;
+    margin-top: 5px;
+}
+
+/* --- Info Cards (for Additional Info page) --- */
+.info-card {
+    background-color: #fdfdfd;
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid var(--brand-blue); /* Blue highlight */
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.info-card h3 {
+    color: var(--brand-blue);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.info-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.info-card ul li:before {
+    content: "• ";
+    color: var(--brand-blue);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--brand-white);
+    background-color: var(--brand-blue);
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .logo-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    header h1.site-title {
+        font-size: 1.6em;
+    }
+    
+    .logo {
+        height: 30px;
+    }
+
+    nav a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 20px;
+    }
+    
+    .link-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Responsive table styles */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    tr { border: 1px solid #ddd; margin-bottom: 10px; }
+
+    td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+
+    td:before {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+    }
+    
+    /* You will need to add more specific td:before styles for the content on your other pages */
+}
